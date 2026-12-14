@@ -1,0 +1,26 @@
+/* 可选的云端顾问卡片；不要改动其他卡片和游戏悬浮窗。 */
+#cloudCard { border-color: #384e69; background: linear-gradient(115deg,#1c2735,#1b1e27 75%); }
+#cloudCard .cloud-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; }
+#cloudCard h2 { margin: 0; }
+#cloudBadge { overflow-wrap: anywhere; max-width: 100%; }
+#cloudCard .cloud-row > :last-child { margin-left: auto; }
+#cloudCard .hint { margin: 7px 0; color: #aeb9ca; }
+#cloudFields { margin: 10px 0; padding: 0 0 3px; border: 0; border-bottom: 1px solid #384457; min-width: 0; }
+#cloudFields .cloud-pair { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); gap: 0 8px; }
+#cloudFields label { display: block; font-size: 12px; color: #b7c3d4; margin: 0 0 8px; }
+#cloudFields input, #cloudFields select { display: block; width: 100%; margin-top: 3px; background: #141b25; border-color: #394660; font-size: 13px; padding: 6px 7px; }
+#cloudFields input:read-only, #cloudFields select:disabled { color: #aeb9ca; }
+#cloudCard .cloud-link { color: #8fc0ff; background: transparent; padding: 4px 0; font-size: 12px; border: 0; }
+#cloudCard .cloud-link:hover { text-decoration: underline; }
+#cloudCard :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#cloudCard button:disabled { cursor: wait; opacity: .6; }
+#cloudAsk { background: #92c4ff; border-color: #92c4ff; }
+#cloudAsk:hover { background: #b4d6ff; }
+#cloudCard .cloud-box { margin-top: 9px; padding: 7px 10px; border-radius: 7px; background: #141b25; }
+#cloudCard .cloud-box span { color: #aeb9ca; overflow-wrap: anywhere; }
+#cloudCard .cloud-text { line-height: 1.72; margin-top: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#cloudSummary { max-height: 200px; overflow-y: auto; }
+#cloudResult { border-left: 3px solid var(--blue); }
+#cloudStatus:not(:empty) { margin-top: 7px; overflow-wrap: anywhere; color: #b7c3d4; }
+#cloudStatus[data-kind="ok"]:not(:empty) { color: var(--good); }
+#cloudStatus[data-kind="error"]:not(:empty) { color: #ffae8d; }

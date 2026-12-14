@@ -1,0 +1,60 @@
+    <section class="card" id="cloudCard" aria-labelledby="cloudHeading">
+      <div class="cloud-row">
+        <h2 id="cloudHeading">云端推荐</h2>
+        <span class="badge" id="cloudBadge">未配置</span>
+        <button class="ghost small" type="button" id="cloudSetup" aria-expanded="false" aria-controls="cloudFields">接口设置</button>
+      </div>
+      <fieldset id="cloudFields" hidden>
+        <legend class="hidden">模型接口</legend>
+        <div class="cloud-pair">
+          <label>服务商
+            <select id="cloudProvider" autocomplete="off">
+              <option value="openai">OpenAI</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="custom">第三方兼容接口</option>
+            </select>
+          </label>
+          <label>协议
+            <select id="cloudStyle" autocomplete="off">
+              <option value="chat_completions">Chat Completions</option>
+              <option value="responses" id="cloudResponses">Responses</option>
+            </select>
+          </label>
+        </div>
+        <label>接口地址（Base URL）
+          <input id="cloudUrl" type="url" maxlength="1024" placeholder="https://example.com/v1" spellcheck="false" autocapitalize="off" autocomplete="off" required>
+        </label>
+        <p id="cloudUrlTip" class="hint" hidden>填写可信的 HTTPS 地址，按需保留 /v1。不要把密钥放进网址。</p>
+        <label>模型名称
+          <input id="cloudModel" maxlength="200" placeholder="服务商提供的模型 ID" spellcheck="false" autocapitalize="off" autocomplete="off" required>
+        </label>
+        <label>API Key
+          <input id="cloudKey" type="password" maxlength="4096" placeholder="只在本页使用，刷新后清空" autocomplete="off" spellcheck="false" required>
+        </label>
+        <div class="cloud-row">
+          <button id="cloudTest" type="button" class="ghost">测试连接</button>
+          <button id="cloudForget" type="button" class="cloud-link">清除密钥</button>
+        </div>
+        <p class="hint">测试只发送固定短句。测试和推荐都可能产生 API 费用。</p>
+      </fieldset>
+      <p class="hint">手动发送局面、阵容、装备和本地建议，不传截图、聊天或玩家名。</p>
+      <div class="cloud-row">
+        <button id="cloudPeek" type="button" class="cloud-link" aria-expanded="false" aria-controls="cloudPreview">预览发送内容</button>
+        <button id="cloudAsk" type="button" class="primary">获取云端推荐</button>
+      </div>
+      <div class="cloud-box" id="cloudPreview" hidden>
+        <div class="cloud-row">
+          <span id="cloudSnapshot" class="small"></span>
+          <button id="cloudRefresh" type="button" class="cloud-link">重新读取</button>
+        </div>
+        <div class="cloud-text small" id="cloudSummary"></div>
+      </div>
+      <div role="status" aria-live="polite" id="cloudStatus" class="small"></div>
+      <div class="cloud-box" id="cloudResult" hidden>
+        <div class="cloud-row">
+          <span id="cloudStamp" class="small"></span>
+          <button id="cloudDismiss" type="button" class="cloud-link">收起结果</button>
+        </div>
+        <div class="cloud-text" id="cloudText"></div>
+      </div>
+    </section>
